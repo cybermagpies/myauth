@@ -1,0 +1,169 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nexaura • Auth</title>
+  <link rel="stylesheet" href="{% static 'accounts/nexaura-auth.css' %}">
+  <script defer src="{% static 'accounts/nexaura-auth.js' %}"></script>
+</head>
+
+<body>
+  <div class="bg">
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <div class="orb orb-c"></div>
+    <div class="grid"></div>
+  </div>
+
+  <main class="wrap">
+    <section class="card" aria-label="Authentication card">
+      <header class="brand">
+        <div class="logo" aria-hidden="true">
+          <span class="ring"></span>
+          <span class="spark"></span>
+        </div>
+        <div class="brand-text">
+          <h1>Welcome to <span class="accent">Nexaura</span></h1>
+          <p>Sign in to continue, or create an account in seconds.</p>
+        </div>
+      </header>
+
+      <!-- Toggle -->
+      <div class="tabs" role="tablist" aria-label="Auth tabs">
+        <button class="tab is-active" id="tab-login" role="tab" aria-selected="true" aria-controls="panel-login">
+          Login
+        </button>
+        <button class="tab" id="tab-register" role="tab" aria-selected="false" aria-controls="panel-register">
+          Register
+        </button>
+      </div>
+
+      <!-- Flash messages -->
+      {% if messages %}
+        <div class="msgs" role="status" aria-live="polite">
+          {% for message in messages %}
+            <div class="msg {{ message.tags }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <!-- LOGIN -->
+      <section class="panel is-active" id="panel-login" role="tabpanel" aria-labelledby="tab-login">
+        <form class="form" method="post" action="{% url 'login' %}" novalidate>
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ next|default:'' }}"/>
+
+          <div class="field">
+            <label for="login-username">Username</label>
+            <div class="control">
+              <input id="login-username" name="username" type="text" autocomplete="username" required
+                     placeholder="e.g. cybermagpies" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="login-password">Password</label>
+            <div class="control">
+              <input id="login-password" name="password" type="password" autocomplete="current-password" required
+                     placeholder="••••••••" />
+              <button class="peek" type="button" data-peek="#login-password" aria-label="Show password">Show</button>
+            </div>
+          </div>
+
+          <div class="row">
+            <label class="check">
+              <input type="checkbox" name="remember" />
+              <span>Remember me</span>
+            </label>
+
+            <!-- If you add Django password reset later, link it here -->
+            <a class="link" href="#" onclick="return false;">Forgot password?</a>
+          </div>
+
+          <button class="btn primary" type="submit">
+            <span>Login</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </button>
+
+          <p class="fine">
+            New here? <button class="linklike" type="button" data-switch="register">Create an account</button>
+          </p>
+        </form>
+      </section>
+
+      <!-- REGISTER -->
+      <section class="panel" id="panel-register" role="tabpanel" aria-labelledby="tab-register" hidden>
+        <form class="form" method="post" action="{% url 'register' %}" novalidate>
+          {% csrf_token %}
+
+          <div class="field">
+            <label for="reg-username">Username</label>
+            <div class="control">
+              <input id="reg-username" name="username" type="text" autocomplete="username" required
+                     placeholder="Pick a unique username" />
+            </div>
+            <p class="hint">Use letters, numbers, and underscores.</p>
+          </div>
+
+          <div class="field">
+            <label for="reg-password1">Password</label>
+            <div class="control">
+              <input id="reg-password1" name="password1" type="password" autocomplete="new-password" required
+                     placeholder="Create a strong password" />
+              <button class="peek" type="button" data-peek="#reg-password1" aria-label="Show password">Show</button>
+            </div>
+            <div class="meter" aria-hidden="true">
+              <span class="bar"></span>
+            </div>
+            <p class="hint" id="strengthText">Tip: use 12+ characters with symbols.</p>
+          </div>
+
+          <div class="field">
+            <label for="reg-password2">Confirm password</label>
+            <div class="control">
+              <input id="reg-password2" name="password2" type="password" autocomplete="new-password" required
+                     placeholder="Re-type your password" />
+              <button class="peek" type="button" data-peek="#reg-password2" aria-label="Show password">Show</button>
+            </div>
+          </div>
+
+          <button class="btn primary" type="submit">
+            <span>Create account</span>
+            <span class="arrow" aria-hidden="true">✨</span>
+          </button>
+
+          <p class="fine">
+            Already have an account?
+            <button class="linklike" type="button" data-switch="login">Sign in</button>
+          </p>
+        </form>
+      </section>
+
+      <footer class="foot">
+        <span class="dot"></span>
+        <span>Secure sessions • CSRF protected • Django Auth</span>
+      </footer>
+    </section>
+
+    <aside class="side">
+      <div class="side-card">
+        <h2>Why Nexaura?</h2>
+        <ul>
+          <li>✨ Clean, modern UI</li>
+          <li>🔒 Secure by default (Django)</li>
+          <li>⚡ Fast setup in VS Code (Ubuntu)</li>
+        </ul>
+        <div class="chiprow">
+          <span class="chip">HTML5</span>
+          <span class="chip">CSS3</span>
+          <span class="chip">JS</span>
+          <span class="chip">Django</span>
+          <span class="chip">PostgreSQL</span>
+        </div>
+      </div>
+    </aside>
+  </main>
+</body>
+</html>
